@@ -1,0 +1,7 @@
+Mets ici les logos de tes outils (de préférence en .svg ou .png carré).
+
+1. Télécharge chaque logo depuis la page officielle de la marque ou depuis une bibliothèque d'icônes (par exemple simpleicons.org).
+2. Enregistre-le dans ce dossier, par exemple photoshop.svg.
+3. Dans js/data.js, rubrique tools, renseigne icon: "assets/tools/photoshop.svg" pour l'outil concerné.
+
+Un outil sans logo garde son badge à deux lettres. Si un fichier est introuvable, le badge s'affiche aussi.

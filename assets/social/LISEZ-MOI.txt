@@ -1,0 +1,14 @@
+Icônes des réseaux sociaux
+==========================
+Dépose ici les icônes, avec exactement ces noms :
+  instagram.png   linkedin.png   whatsapp.png
+Format : SVG (ou PNG à fond transparent). Une seule couleur suffit : le site la remplace
+par du blanc ou du noir selon le thème, donc inutile de les colorer.
+Tu peux les télécharger gratuitement sur https://simpleicons.org (bouton « Download SVG »).
+
+Les liens se règlent dans js/data.js, section contact > links :
+  - Instagram : colle l'adresse de ton profil dans url
+  - LinkedIn  : colle l'adresse de ton profil dans url
+  - WhatsApp  : déjà réglé avec ton numéro
+Un lien vide masque le réseau. Sans fichier d'icône, le bouton du contact affiche juste le nom
+et l'icône de l'en-tête n'apparaît pas.

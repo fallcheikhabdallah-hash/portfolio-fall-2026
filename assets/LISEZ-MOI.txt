@@ -1,0 +1,5 @@
+Dépose tes images dans ce dossier.
+
+- photo.jpg : ton portrait (carré, 680 x 680 px minimum). Il remplace automatiquement le monogramme CAF sur l'accueil.
+- projet-1.jpg, projet-2.jpg... : images de tes projets. Indique le chemin dans js/data.js, par exemple image: "assets/projet-1.jpg".
+- Ton logo : remplace favicon.svg à la racine du dossier, et dis-moi si tu veux l'afficher dans l'en-tête à la place du monogramme.
