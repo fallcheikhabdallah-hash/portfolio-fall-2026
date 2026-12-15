@@ -124,8 +124,7 @@ window.PORTFOLIO = {
   ],
 
   /*
-    Projets. Les projets marqués draft: true affichent le badge « Exemple ».
-    Remplace-les par tes vrais projets, puis supprime la ligne draft.
+    Projets. Un projet marqué draft: true affiche le badge « Exemple ».
     palette = [couleur claire, couleur secondaire, fond foncé] utilisée tant qu'il n'y a pas d'image.
     gallery = images dans assets/projets/ : pages d'un PDF (page 1 = carte centrale ; clic = feuilletage page par page, flèches, glisser du doigt).
     cover = image 16:9 facultative pour la carte du projet (sinon la 1re page de la galerie).
@@ -361,72 +360,6 @@ window.PORTFOLIO = {
         "https://luxe-parfums-mcpp.vercel.app/contact.html"
       ],
       link: "https://luxe-parfums-mcpp.vercel.app"
-    },
-    {
-      title: "Identité visuelle complète",
-      category: "Identité visuelle",
-      year: "",
-      summary:
-        "Création d'un logo et de sa charte graphique : couleurs, typographies, règles d'usage et déclinaisons pour le print et le web.",
-      role: "Direction artistique et réalisation",
-      deliverables: ["Logo", "Charte graphique", "Déclinaisons"],
-      palette: ["#3FA7C4", "#E9C46A", "#0A2E3E"],
-      image: "",
-      gallery: [], // jusqu'à 4 images (ex. "assets/projets/logo-1.png") pour l'éventail
-      link: "",
-      draft: true
-    },
-    {
-      title: "Série de carrousels",
-      category: "Réseaux sociaux",
-      year: "",
-      summary:
-        "Carrousels pédagogiques pour Instagram et LinkedIn, avec une charte cohérente d'une publication à l'autre.",
-      role: "Conception et design",
-      deliverables: ["Carrousels", "Modèles réutilisables"],
-      palette: ["#E9C46A", "#2E8BA6", "#0B2F3E"],
-      image: "",
-      link: "",
-      draft: true
-    },
-    {
-      title: "Stratégie de contenu",
-      category: "Réseaux sociaux",
-      year: "",
-      summary:
-        "Plan éditorial sur trois mois : objectifs, piliers de contenu, rythme de publication et indicateurs de suivi.",
-      role: "Stratégie et planification",
-      deliverables: ["Plan éditorial", "Calendrier", "Suivi des résultats"],
-      palette: ["#EEE8D2", "#1E6479", "#0A2A38"],
-      image: "",
-      link: "",
-      draft: true
-    },
-    {
-      title: "Site vitrine responsive",
-      category: "Site web",
-      year: "",
-      summary:
-        "Site de présentation rapide et lisible sur mobile, avec une page d'accueil claire et un contact direct.",
-      role: "Conception et intégration",
-      deliverables: ["Maquette", "Site web", "Mise en ligne"],
-      palette: ["#2E8BA6", "#8FD3E6", "#0C3446"],
-      image: "",
-      link: "",
-      draft: true
-    },
-    {
-      title: "Campagne de lancement",
-      category: "Réseaux sociaux",
-      year: "",
-      summary:
-        "Campagne en plusieurs temps pour annoncer un produit : teasing, lancement, relances et bilan.",
-      role: "Stratégie et création",
-      deliverables: ["Visuels", "Textes", "Bilan de campagne"],
-      palette: ["#E9C46A", "#14566C", "#082B3B"],
-      image: "",
-      link: "",
-      draft: true
     }
   ],
 
