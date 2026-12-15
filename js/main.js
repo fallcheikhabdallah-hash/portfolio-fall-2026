@@ -539,6 +539,7 @@
     const link = $('#modal-link');
     link.hidden = !p.link;
     if (p.link) link.href = p.link;
+    lockScroll();
     if (typeof modal.showModal === 'function') modal.showModal();
     else modal.setAttribute('open', '');
     if (fan.fitShots) {
@@ -547,7 +548,22 @@
       window.addEventListener('resize', () => fan.fitShots());
     }
   };
-  modal.addEventListener('close', () => { const w = modal.querySelector('.mvideo'); if (w && w.stopVideo) w.stopVideo(); });
+  // Bloque le défilement de la page derrière la fenêtre (téléphone compris)
+  let lockedY = null;
+  const lockScroll = () => {
+    if (lockedY !== null) return;
+    lockedY = window.scrollY;
+    const b = document.body.style;
+    b.position = 'fixed'; b.top = `-${lockedY}px`; b.left = '0'; b.right = '0'; b.width = '100%';
+  };
+  const unlockScroll = () => {
+    if (lockedY === null) return;
+    const b = document.body.style;
+    b.position = ''; b.top = ''; b.left = ''; b.right = ''; b.width = '';
+    window.scrollTo({ top: lockedY, behavior: 'instant' });
+    lockedY = null;
+  };
+  modal.addEventListener('close', () => { unlockScroll(); const w = modal.querySelector('.mvideo'); if (w && w.stopVideo) w.stopVideo(); });
   $('#modal-close').addEventListener('click', () => modal.close());
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
 

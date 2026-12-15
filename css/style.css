@@ -652,6 +652,7 @@ a { color: inherit; }
   background: var(--surface);
   color: var(--ink);
 }
+.modal { overscroll-behavior: contain; }
 .modal::backdrop { background: rgba(4, 20, 28, 0.66); backdrop-filter: blur(4px); }
 .modal__close {
   position: absolute;
