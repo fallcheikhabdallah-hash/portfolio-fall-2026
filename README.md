@@ -10,7 +10,7 @@ css/style.css     couleurs, typographie, mise en page (variables en haut du fich
 js/data.js        tout le contenu : textes, compétences, projets, parcours, contact
 js/main.js        construit la page, thème clair/sombre, filtres, fenêtre des projets
 assets/           photo.jpg, images des projets
-favicon.svg       icône de l'onglet
+favicon-48.png / favicon-192.png   icône de l'onglet (ta photo illustrée)
 ```
 
 ## Voir le site
