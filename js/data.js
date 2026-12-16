@@ -6,7 +6,6 @@ window.PORTFOLIO = {
   // Prénom, deuxième prénom, nom : un mot par ligne dans le grand titre.
   name: ["Cheikh", "Abdallah", "Fall"],
   role: "Référent digital",
-  tagline: "Communication digitale",
   intro:
     "Je conçois des identités visuelles, des contenus et des sites web qui rendent votre présence en ligne claire et reconnaissable.",
 
