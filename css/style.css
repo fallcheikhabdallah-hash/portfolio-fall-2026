@@ -1423,3 +1423,142 @@ a { color: inherit; }
 #modal-cover:has(.mvideo) { padding: 1.4rem 1rem 1rem; }
 @media (max-width: 600px) { .mvideo { width: 100%; border-radius: 0.7rem; } .mvideo__play { width: 4rem; height: 4rem; } }
 .projects__empty { margin: 1.5rem 0 0; padding: 1.4rem 1.2rem; border: 1px dashed var(--line); border-radius: 1rem; color: var(--muted); text-align: center; }
+
+/* Visionneuse sur téléphone : la barre du haut ne déborde plus, les textes longs passent à la ligne */
+.viewer__bar { flex-wrap: wrap; min-width: 0; row-gap: 0.5rem; }
+.viewer__back, .viewer__all, .viewer__open { flex: none; }
+.viewer__pager { min-width: 0; }
+.viewer__intro-cat, .viewer__intro-title, .viewer__intro-sub, .viewer__title { overflow-wrap: anywhere; }
+.viewer__all-short { display: none; }
+@media (max-width: 420px) {
+  .viewer__bar { gap: 0.4rem; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .viewer__back { padding: 0.5rem 0.7rem; font-size: 0.85rem; }
+  .viewer__all { padding: 0.5rem 0.7rem; font-size: 0.82rem; }
+  .viewer__all-long { display: none; }
+  .viewer__all-short { display: inline; }
+  .viewer__pager { gap: 0.4rem; }
+  .viewer__count { min-width: 0; }
+  .viewer__gridwrap { padding-left: 14px; padding-right: 14px; }
+  .viewer__stage.is-image { padding: 0.6rem; }
+}
+
+/* ====== Mouvement ====== (désactivé si l'appareil demande moins d'animations) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Apparition au défilement */
+  .has-reveal .rv { opacity: 0; transform: translateY(28px); }
+  .has-reveal .rv.is-in {
+    opacity: 1;
+    transform: none;
+    animation: rvIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--rv, 0) * 90ms);
+  }
+  .has-reveal .about__card.rv.is-in { animation-name: rvCard; animation-duration: 1s; }
+  @keyframes rvIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes rvCard { from { opacity: 0; transform: translateX(-34px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+  /* Accueil : l'orbe respire, un anneau tourne autour, la photo flotte */
+  .portrait__orb {
+    translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -12px);
+    animation: orbBreath 6s ease-in-out infinite;
+  }
+  .portrait__orb::after {
+    content: "";
+    position: absolute;
+    inset: -5%;
+    border-radius: 50%;
+    border: 2px dashed var(--gold);
+    opacity: 0.55;
+    animation: spin 46s linear infinite;
+  }
+  .portrait__img {
+    translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);
+    animation: floatY 7s ease-in-out infinite;
+  }
+  .hero__word--left .hero__big { animation: driftL 9s ease-in-out infinite; }
+  .hero__word--right .hero__big { animation: driftR 9s ease-in-out infinite; }
+  @keyframes orbBreath { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.045); } }
+  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes driftL { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
+  @keyframes driftR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+
+  /* À propos : le soleil flotte, la photo respire, les initiales dérivent */
+  .about__sun { animation: sunFloat 8s ease-in-out infinite; }
+  .about__photo { animation: photoBreath 9s ease-in-out infinite; transform-origin: 50% 30%; }
+  .about__ghost { animation: ghostDrift 12s ease-in-out infinite; }
+  @keyframes sunFloat { 0%, 100% { transform: translateX(-50%) translateY(0) scale(1); } 50% { transform: translateX(-50%) translateY(10px) scale(1.04); } }
+  @keyframes photoBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  @keyframes ghostDrift { 0%, 100% { transform: translateX(-50%) translateX(-10px); } 50% { transform: translateX(-50%) translateX(10px); } }
+}
+
+/* ====== Mouvement, deuxième couche ====== */
+.progress { position: fixed; z-index: 300; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.glow {
+  position: fixed; z-index: 4; top: 0; left: 0; width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 196, 106, 0.22) 0%, rgba(233, 196, 106, 0) 68%);
+  pointer-events: none; opacity: 0; transition: opacity 0.4s ease; mix-blend-mode: soft-light;
+}
+.glow.on { opacity: 1; }
+.spark { position: absolute; z-index: 3; width: var(--sz); height: var(--sz); pointer-events: none; }
+.spark--dot { border-radius: 50%; background: var(--gold); }
+.spark--ring { border-radius: 50%; border: 2px solid var(--accent-text); }
+.spark--plus::before, .spark--plus::after { content: ""; position: absolute; background: var(--gold); border-radius: 2px; }
+.spark--plus::before { left: 0; right: 0; top: calc(50% - 1.5px); height: 3px; }
+.spark--plus::after { top: 0; bottom: 0; left: calc(50% - 1.5px); width: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrée de l'accueil : PORT arrive de la gauche, FOLIO de la droite, le portrait grandit */
+  .js .hero__word--left { transform: translateX(-90px); }
+  .js .hero__word--right { transform: translateX(90px); }
+  .js .portrait { transform: translateY(36px) scale(0.84); }
+  .js .hero__word, .js .portrait { transition: opacity 1s ease 0.25s, transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s; }
+
+  /* Parallaxe au défilement */
+  .portrait { translate: 0 calc(var(--sy, 0) * -0.07px); }
+  .hero__word--left .hero__big, .hero__word--left .hero__tag { translate: calc(var(--sy, 0) * -0.14px) 0; }
+  .hero__word--right .hero__big, .hero__word--right .hero__tag { translate: calc(var(--sy, 0) * 0.14px) 0; }
+  .hero__bottom { translate: 0 calc(var(--sy, 0) * 0.05px); }
+
+  /* Étincelles qui flottent */
+  .spark { animation: sparkFloat var(--d) ease-in-out var(--dl) infinite; }
+  .spark--plus { animation-name: sparkSpin; }
+  .spark--ring { animation-name: sparkPulse; }
+  @keyframes sparkFloat { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(8px, -14px); } 66% { transform: translate(-7px, -6px); } }
+  @keyframes sparkSpin { from { transform: rotate(0) translateY(0); } 50% { transform: rotate(180deg) translateY(-12px); } to { transform: rotate(360deg) translateY(0); } }
+  @keyframes sparkPulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.7); opacity: 0.25; } }
+
+  /* Fond d'accueil qui respire */
+  .stage { position: relative; overflow: clip; }
+  .stage::before, .stage::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; filter: blur(60px); }
+  .stage::before { width: 46vw; height: 46vw; left: -12vw; top: 6%; background: rgba(63, 167, 196, 0.22); animation: blobA 16s ease-in-out infinite; }
+  .stage::after { width: 40vw; height: 40vw; right: -10vw; bottom: 4%; background: rgba(233, 196, 106, 0.26); animation: blobB 19s ease-in-out infinite; }
+  .stage > * { position: relative; z-index: 1; }
+  @keyframes blobA { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(9vw, 8vh) scale(1.2); } }
+  @keyframes blobB { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-8vw, -9vh) scale(1.25); } }
+
+  /* Boutons : reflet qui passe, et le bouton principal de l'accueil pulse */
+  .btn { position: relative; overflow: hidden; isolation: isolate; }
+  .btn::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -80%; width: 50%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg); transition: left 0.7s ease; }
+  .btn:hover::after { left: 130%; }
+  .hero__actions .btn--primary { animation: ctaPulse 2.8s ease-out 2.5s infinite; }
+  @keyframes ctaPulse { 0% { box-shadow: 0 0 0 0 rgba(233, 196, 106, 0.6); } 70%, 100% { box-shadow: 0 0 0 16px rgba(233, 196, 106, 0); } }
+
+  /* Cartes projets : inclinaison 3D et reflet */
+  .projects { perspective: 1100px; }
+  .project .cover { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0); transition: transform 0.25s ease; will-change: transform; }
+  .project:hover .cover { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.02); }
+  .project .cover img { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .project:hover .cover img { transform: scale(1.07); }
+
+  /* À propos : inclinaison 3D de la carte */
+  .about__card { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease; }
+
+  /* Bande de domaines et outils un peu plus vivants */
+  .marquee__item { transition: transform 0.3s ease; }
+  .marquee__item:hover { transform: scale(1.08); }
+  .tool { transition: transform 0.3s ease; }
+  .tool:hover { transform: translateY(-6px) rotate(-2deg); }
+  .skills__list li { transition: padding-left 0.3s ease, color 0.3s ease; }
+  .skills__list li:hover { padding-left: 0.6rem; color: var(--accent-text); }
+}
+@media (hover: none) { .glow { display: none; } }

@@ -407,7 +407,7 @@
   /* Visionneuse : toutes les pages (ou images) d'un projet, au choix */
   const viewer = el('div', 'viewer');
   viewer.hidden = true;
-  viewer.innerHTML = '<div class="viewer__bar"><button class="viewer__back" type="button">← Retour</button><div class="viewer__head"><span class="viewer__cat"></span><strong class="viewer__title"></strong></div><div class="viewer__tabs" role="tablist"></div><div class="viewer__pager" hidden><span class="viewer__count"></span><button class="viewer__all" type="button">▦ Toutes les pages</button></div><a class="viewer__open btn btn--primary" target="_blank" rel="noopener">Ouvrir ↗</a></div><div class="viewer__stage"></div><div class="viewer__foot" hidden><button class="viewer__nav" data-d="-1" type="button" aria-label="Page précédente">‹</button><div class="viewer__film"></div><button class="viewer__nav" data-d="1" type="button" aria-label="Page suivante">›</button></div><p class="viewer__note">Si la page ne s\'affiche pas ici, ouvre-la dans un nouvel onglet.</p>';
+  viewer.innerHTML = '<div class="viewer__bar"><button class="viewer__back" type="button">← Retour</button><div class="viewer__head"><span class="viewer__cat"></span><strong class="viewer__title"></strong></div><div class="viewer__tabs" role="tablist"></div><div class="viewer__pager" hidden><span class="viewer__count"></span><button class="viewer__all" type="button">▦ <span class="viewer__all-long">Toutes les pages</span><span class="viewer__all-short">Pages</span></button></div><a class="viewer__open btn btn--primary" target="_blank" rel="noopener">Ouvrir ↗</a></div><div class="viewer__stage"></div><div class="viewer__foot" hidden><button class="viewer__nav" data-d="-1" type="button" aria-label="Page précédente">‹</button><div class="viewer__film"></div><button class="viewer__nav" data-d="1" type="button" aria-label="Page suivante">›</button></div><p class="viewer__note">Si la page ne s\'affiche pas ici, ouvre-la dans un nouvel onglet.</p>';
   modal.append(viewer);
   const vTabs = viewer.querySelector('.viewer__tabs');
   const vStage = viewer.querySelector('.viewer__stage');
@@ -712,6 +712,120 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     $$('section[id]').forEach((s) => io.observe(s));
+  }
+
+  /* Mouvement : apparition des éléments au défilement + léger effet de profondeur sur la photo d'accueil */
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && 'IntersectionObserver' in window) {
+    const SEL = '.eyebrow, .section__title, .section__intro, .about__card, .about__text .prose p, .about__text .facts__row, .about__actions, .skills__group, .skills__list li, .tools-block__title, .filters, .projects > li, .timeline__item, .contact__title, .contact__text, .contact__label, .contact__line, .contact__actions, .contact__links > *';
+    const rv = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting && en.boundingClientRect.bottom >= 0) return;
+        en.target.classList.add('is-in');
+        rv.unobserve(en.target);
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -2% 0px' });
+    const watch = (node, i) => {
+      if (node.classList.contains('rv')) return;
+      node.style.setProperty('--rv', String(Math.min(i, 6)));
+      node.classList.add('rv');
+      rv.observe(node);
+    };
+    const sweep = (scope) => {
+      scope.querySelectorAll(SEL).forEach((node) => {
+        const sibs = node.parentElement ? [...node.parentElement.children].filter((c) => c.matches(SEL)) : [node];
+        watch(node, Math.max(0, sibs.indexOf(node)));
+      });
+    };
+    root.classList.add('has-reveal');
+    sweep(document.querySelector('main') || document);
+    const grid = $('#projects');
+    if (grid) new MutationObserver(() => sweep(grid)).observe(grid, { childList: true });
+
+    /* Profondeur : l'orbe jaune et la photo bougent doucement avec le doigt ou la souris */
+    const stage = $('.stage');
+    if (stage) {
+      let raf = 0;
+      const move = (x, y) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = stage.getBoundingClientRect();
+          stage.style.setProperty('--px', ((x - r.left) / r.width - 0.5).toFixed(3));
+          stage.style.setProperty('--py', ((y - r.top) / r.height - 0.5).toFixed(3));
+        });
+      };
+      stage.addEventListener('pointermove', (e) => move(e.clientX, e.clientY));
+      stage.addEventListener('pointerleave', () => { stage.style.setProperty('--px', 0); stage.style.setProperty('--py', 0); });
+    }
+  }
+
+  /* Plus de vie : barre de progression, étincelles autour du portrait, parallaxe au défilement, lueur et inclinaison à la souris */
+  if (!calm) {
+    const mk = (cls) => { const n = document.createElement('div'); n.className = cls; n.setAttribute('aria-hidden', 'true'); document.body.appendChild(n); return n; };
+    const bar = mk('progress');
+
+    const portrait = $('.portrait');
+    if (portrait) {
+      const SPARKS = [
+        ['dot', -9, 18, 14, 5.5, 0], ['ring', 98, 10, 26, 8, 1.2], ['plus', -14, 58, 22, 7, 0.6], ['dot', 104, 52, 10, 6.5, 2],
+        ['ring', 6, -4, 18, 9, 0.3], ['plus', 90, 90, 20, 7.5, 1.6], ['dot', 18, 96, 12, 5, 0.9], ['dot', 50, -7, 9, 6, 2.4]
+      ];
+      SPARKS.forEach(([k, x, y, sz, d, dl]) => {
+        const sp = document.createElement('span');
+        sp.className = 'spark spark--' + k;
+        sp.setAttribute('aria-hidden', 'true');
+        sp.style.cssText = `left:${x}%;top:${y}%;--sz:${sz}px;--d:${d}s;--dl:${dl}s`;
+        portrait.appendChild(sp);
+      });
+    }
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        root.style.setProperty('--sy', String(Math.min(y, 1000)));
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const glow = mk('glow');
+      let gx = -400, gy = -400, tx = -400, ty = -400;
+      window.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; glow.classList.add('on'); }, { passive: true });
+      document.addEventListener('pointerleave', () => glow.classList.remove('on'));
+      const loop = () => {
+        gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+        glow.style.transform = `translate(${gx - 190}px, ${gy - 190}px)`;
+        requestAnimationFrame(loop);
+      };
+      loop();
+
+      /* Inclinaison 3D des cartes projets et de la photo « à propos » */
+      const tilt = (el, e, max) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ry', (x * max).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * max).toFixed(2) + 'deg');
+      };
+      const untilt = (el) => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); };
+      const list2 = $('#projects');
+      if (list2) {
+        list2.addEventListener('pointermove', (e) => { const c = e.target.closest('.project .cover'); if (c) tilt(c, e, 9); });
+        list2.addEventListener('pointerout', (e) => { const c = e.target.closest && e.target.closest('.project .cover'); if (c && !c.contains(e.relatedTarget)) untilt(c); });
+      }
+      const card = $('.about__card');
+      if (card) {
+        card.addEventListener('pointermove', (e) => tilt(card, e, 7));
+        card.addEventListener('pointerleave', () => untilt(card));
+      }
+    }
   }
 
   /* Arrivée du titre : une seule séquence, déclenchée quand les polices sont prêtes */
