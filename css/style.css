@@ -1605,3 +1605,4 @@ a { color: inherit; }
 .fan__card img, .fan__card--doc img { border-radius: inherit; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .viewer__thumb, .viewer__film-item { overflow: hidden; }
 .viewer__thumb img, .viewer__film-item img { border-radius: inherit; }
+@media (min-width: 760px) { .site-header .menu-btn { display: none; } }
