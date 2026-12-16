@@ -1567,3 +1567,20 @@ a { color: inherit; }
   .skills__list li:hover { padding-left: 0.6rem; color: var(--accent-text); }
 }
 @media (hover: none) { .glow { display: none; } }
+
+/* Boutons ronds de l'en-tête : icône toujours au centre exact du cercle, cercles alignés avec le logo (Safari et Chrome mobiles) */
+.site-header .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.site-header .icon-btn svg { flex: none; width: 20px; height: 20px; margin: 0; }
+.site-header__tools { align-items: center; }
+.site-header .brand { align-self: center; line-height: 1; }
