@@ -1599,3 +1599,9 @@ a { color: inherit; }
 }
 .modal.is-viewing .viewer { position: absolute; inset: 0; }
 .viewer__gridwrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Coins arrondis fiables sur iPhone : l'image des cartes porte elle-même l'arrondi (Safari oubliait de découper l'image pendant les mouvements) */
+.fan__card { isolation: isolate; }
+.fan__card img, .fan__card--doc img { border-radius: inherit; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.viewer__thumb, .viewer__film-item { overflow: hidden; }
+.viewer__thumb img, .viewer__film-item img { border-radius: inherit; }
