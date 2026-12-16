@@ -485,10 +485,11 @@
       const im = document.createElement('img'); im.src = it.img; im.alt = ''; t.append(im);
       t.addEventListener('click', () => showItem(i)); vFilm.append(t);
     });
+    modal.classList.add('is-viewing');
     viewer.hidden = false; vIndex = start || 0;
     if (isImg && items.length > 1) showGrid(); else showItem(vIndex);
   };
-  const closeViewer = () => { viewer.hidden = true; vStage.replaceChildren(); };
+  const closeViewer = () => { viewer.hidden = true; modal.classList.remove('is-viewing'); vStage.replaceChildren(); };
   viewer.querySelector('.viewer__back').addEventListener('click', closeViewer);
   modal.addEventListener('close', closeViewer);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !viewer.hidden) { e.preventDefault(); closeViewer(); } });
