@@ -151,6 +151,7 @@
         const logo = document.createElement('img');
         logo.src = t.icon;
         logo.alt = '';
+        logo.decoding = 'async';
         badge.classList.add('tool__badge--logo');
         logo.addEventListener('error', () => {
           logo.remove();
@@ -694,8 +695,7 @@
   $$('[data-eyebrow]').forEach((node) => {
     const e = D.sections[node.dataset.eyebrow] && D.sections[node.dataset.eyebrow].eyebrow;
     if (!e) { node.remove(); return; }
-    node.append(el('span', 'eyebrow__num', e.num), el('span', 'eyebrow__line'), el('span', 'eyebrow__label', e.label));
-    node.querySelector('.eyebrow__line').setAttribute('aria-hidden', 'true');
+    node.append(el('span', 'eyebrow__num', e.num), el('span', 'eyebrow__label', e.label));
   });
 
   $('#year').textContent = String(new Date().getFullYear());
