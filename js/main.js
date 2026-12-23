@@ -176,6 +176,17 @@
     toolsTrack.append(group);
   }
 
+  /* Bandes qui défilent : relance l'animation si le navigateur l'a figée (retour sur l'onglet, page restaurée) */
+  const restartBands = () => {
+    $$('.tools__track, .marquee__track').forEach((tr) => {
+      tr.style.animation = 'none';
+      void tr.offsetWidth;
+      tr.style.animation = '';
+    });
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) restartBands(); });
+  window.addEventListener('pageshow', (ev) => { if (ev.persisted) restartBands(); });
+
   /* Compétences */
   const skills = $('#skills');
   D.skills.forEach((g) => {

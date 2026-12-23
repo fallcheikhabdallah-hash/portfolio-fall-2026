@@ -459,7 +459,7 @@ a { color: inherit; }
   width: max-content;
   animation: marquee-scroll 44s linear infinite;
 }
-.marquee:hover .marquee__track { animation-play-state: paused; }
+@media (hover: hover) { .marquee:hover .marquee__track { animation-play-state: paused; } }
 .marquee__group { display: flex; align-items: center; flex-shrink: 0; }
 .marquee__item {
   padding-inline: 1.25rem;
@@ -861,11 +861,8 @@ a { color: inherit; }
   display: flex;
   width: max-content;
   animation: tools-scroll 52s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-  transform: translateZ(0);
 }
-.tools__rail:hover .tools__track { animation-play-state: paused; }
+@media (hover: hover) { .tools__rail:hover .tools__track { animation-play-state: paused; } }
 .tools__group {
   display: flex;
   flex-shrink: 0;
