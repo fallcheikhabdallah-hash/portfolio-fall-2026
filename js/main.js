@@ -138,6 +138,14 @@
     probe.src = heroSrc;
   }
 
+  /* Retour en haut : vraie remontée jusqu'à l'accueil (l'ancre #top est l'en-tête collant) */
+  $$('a[href="#top"]').forEach((a) => a.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  }));
+
   /* Bande d'outils */
   const toolsTrack = $('#tools');
   for (let k = 0; k < 2; k++) {
