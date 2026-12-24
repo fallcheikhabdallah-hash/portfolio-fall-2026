@@ -1262,7 +1262,7 @@ a { color: inherit; }
 /* Carrousel de pages : les cartes sont posées au centre et déplacées par le script */
 .fan--carousel { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; outline-offset: -3px; --cw: calc(min(1000px, 100vw - 32px) * 0.44); height: calc(var(--cw) * 0.56 + 7.5rem); align-items: stretch; }
 .fan--carousel:active { cursor: grabbing; }
-.fan--carousel .fan__card--doc { position: absolute; left: 50%; bottom: 3.2rem; width: var(--cw); margin: 0; transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.25, 1), opacity 0.4s ease; box-shadow: 0 18px 40px rgba(0,0,0,0.4); cursor: inherit; }
+.fan--carousel .fan__card--doc { position: absolute; left: 50%; bottom: 3.2rem; width: var(--cw); margin: 0; transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.25, 1), opacity 0.4s ease; box-shadow: 0 12px 26px rgba(0,0,0,0.38); will-change: transform; backface-visibility: hidden; cursor: inherit; }
 .fan--carousel .fan__card--doc:hover { transform: none; }
 .fan--carousel .fan__card--doc.is-current { cursor: zoom-in; }
 .fan__arrow { position: absolute; top: 50%; z-index: 200; width: 2.8rem; height: 2.8rem; margin-top: -1.4rem; border: 1px solid var(--line); border-radius: 50%; background: rgba(6,28,38,0.55); color: #F1EEDF; font-size: 1.6rem; line-height: 1; cursor: pointer; backdrop-filter: blur(4px); }

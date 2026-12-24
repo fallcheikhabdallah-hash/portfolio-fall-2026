@@ -274,7 +274,9 @@
         cs.forEach((c, i) => {
           const d = wrap(i - pos), a = Math.abs(d);
           c.style.transition = anim ? '' : 'none';
-          c.style.transform = 'translateX(-50%) translateX(' + (d * step) + 'px) translateY(' + (Math.min(a, 3) * 12) + 'px) rotate(' + (Math.max(-3, Math.min(3, d)) * 6) + 'deg) scale(' + Math.max(0.6, 1 - a * 0.13) + ')';
+          const dc = Math.max(-4, Math.min(4, d)); // les pages lointaines restent rangées sur les côtés (elles ne traversent plus tout le carrousel)
+          c.style.transform = 'translateX(-50%) translateX(' + (dc * step) + 'px) translateY(' + (Math.min(a, 3) * 12) + 'px) rotate(' + (Math.max(-3, Math.min(3, dc)) * 6) + 'deg) scale(' + Math.max(0.6, 1 - Math.min(a, 4) * 0.13) + ')';
+          c.style.visibility = a > 3.2 ? 'hidden' : 'visible';
           c.style.zIndex = String(100 - Math.round(a * 10));
           c.style.opacity = a > 2.7 ? '0' : '1';
           c.style.pointerEvents = a > 2.7 ? 'none' : '';
@@ -302,7 +304,7 @@
       const end = (e) => {
         if (!drag) return; drag = false;
         const step = (cs[0].offsetWidth || 300) * 0.62;
-        if (moved) go(Math.round(pos - (vx * 220) / step));
+        if (moved) go(Math.round(pos - Math.max(-3, Math.min(3, (vx * 220) / step))));
         else {
           const hit = document.elementFromPoint(e.clientX, e.clientY);
           const t = hit && hit.closest ? hit.closest('.fan__card') : null;
