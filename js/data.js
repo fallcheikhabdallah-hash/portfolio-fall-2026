@@ -328,8 +328,7 @@ window.PORTFOLIO = {
         "assets/projets/samaloge/page-49.jpg",
         "assets/projets/samaloge/page-50.jpg",
         "assets/projets/samaloge/page-51.jpg",
-        "assets/projets/samaloge/page-52.jpg",
-        "assets/projets/samaloge/page-53.jpg"
+        "assets/projets/samaloge/page-52.jpg"
       ],
       link: ""
     },
