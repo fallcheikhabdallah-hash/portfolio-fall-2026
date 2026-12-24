@@ -256,7 +256,11 @@
       const n = imgs.length;
       const cs = imgs.map((src, i) => {
         const c = el('div', 'fan__card fan__card--doc');
-        const im = document.createElement('img'); im.src = src; im.alt = ''; im.draggable = false; c.append(im);
+        const im = document.createElement('img'); im.alt = ''; im.draggable = false; im.decoding = 'async';
+        // Miniature légère pour le carrousel (la grande page ne se charge que dans la visionneuse) ; chargement à l'approche
+        const thumb = /\/page-\d+\.jpg$/.test(src) ? src.replace(/\/([^/]+)$/, '/t/$1') : src;
+        im.dataset.src = thumb; im.onerror = () => { if (im.src.indexOf(thumb) !== -1 && thumb !== src) { im.onerror = null; im.src = src; } };
+        c.append(im);
         c.setAttribute('aria-label', p.title + ' : page ' + (i + 1));
         fan.append(c); return c;
       });
@@ -275,6 +279,7 @@
           c.style.opacity = a > 2.7 ? '0' : '1';
           c.style.pointerEvents = a > 2.7 ? 'none' : '';
           c.classList.toggle('is-current', a < 0.5);
+          if (a <= 4) { const im = c.firstChild; if (im && im.dataset.src && !im.src) im.src = im.dataset.src; }
         });
       };
       const go = (target) => { pos = target; render(true); };
