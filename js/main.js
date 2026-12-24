@@ -281,7 +281,7 @@
           c.style.opacity = a > 2.7 ? '0' : '1';
           c.style.pointerEvents = a > 2.7 ? 'none' : '';
           c.classList.toggle('is-current', a < 0.5);
-          if (a <= 4) { const im = c.firstChild; if (im && im.dataset.src && !im.src) im.src = im.dataset.src; }
+          if (a <= 8) { const im = c.firstChild; if (im && im.dataset.src && !im.src) im.src = im.dataset.src; }
         });
       };
       const go = (target) => { pos = target; render(true); };
@@ -356,10 +356,13 @@
       paint();
       fan.append(follow);
       let edgeV = 0, raf = 0, snapTimer;
-      const loop = () => {
+      let lastTs = 0;
+      const loop = (ts) => {
         raf = 0;
-        if (!edgeV || !fan.isConnected) return;
-        pos += edgeV; render(false);
+        if (!edgeV || !fan.isConnected) { lastTs = 0; return; }
+        // vitesse liée au temps (et non au nombre d'images) : même rapidité quel que soit l'écran ou la charge
+        const k = lastTs ? Math.min(64, ts - lastTs) / 16.67 : 1; lastTs = ts;
+        pos += edgeV * k; render(false);
         raf = requestAnimationFrame(loop);
       };
       const stopEdge = () => { if (!edgeV) return; edgeV = 0; clearTimeout(snapTimer); snapTimer = setTimeout(() => { if (!drag && !edgeV) go(Math.round(pos)); }, 60); };
@@ -367,11 +370,11 @@
       follow.addEventListener('pointerdown', (e) => e.stopPropagation());
       fan.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse' || drag || !followOn) return;
-        const r = fan.getBoundingClientRect(), f = (e.clientX - r.left) / r.width, Z = 0.22;
+        const r = fan.getBoundingClientRect(), f = (e.clientX - r.left) / r.width, Z = 0.27;
         const v = f < Z ? -((Z - f) / Z) : f > 1 - Z ? (f - (1 - Z)) / Z : 0;
         if (e.target.closest && e.target.closest('.fan__follow')) { stopEdge(); return; }
         if (v === 0) { stopEdge(); return; }
-        edgeV = v * Math.abs(v) * 0.06 + v * 0.01;
+        edgeV = v * Math.abs(v) * 0.085 + v * 0.015;
         clearTimeout(snapTimer);
         if (!raf) raf = requestAnimationFrame(loop);
       });
